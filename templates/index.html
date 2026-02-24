@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe Sharing Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>🍽 Recipe Sharing Website</h1>
+
+    <a class="add-btn" href="/add">+ Add New Recipe</a>
+
+    <hr>
+
+    {% if recipes %}
+        {% for recipe in recipes %}
+            <div class="card">
+                <h2>{{ recipe[1] }}</h2>
+
+                <p>
+                    <strong>Status:</strong>
+                    {% if recipe[4] == 'Completed' %}
+                        <span class="completed">Completed</span>
+                    {% else %}
+                        <span class="pending">Pending</span>
+                        <a class="complete-btn" href="/complete/{{ recipe[0] }}">
+                            Mark Complete
+                        </a>
+                    {% endif %}
+                </p>
+
+                <p><strong>Ingredients:</strong></p>
+                <p>{{ recipe[2] }}</p>
+
+                <p><strong>Instructions:</strong></p>
+                <p>{{ recipe[3] }}</p>
+
+                <a class="delete-btn" href="/delete/{{ recipe[0] }}">
+                    Delete
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No recipes added yet.</p>
+    {% endif %}
+
+</body>
+</html>

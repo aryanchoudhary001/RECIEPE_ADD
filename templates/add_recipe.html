@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Recipe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>Add New Recipe</h1>
+
+    <form method="POST" class="form-box">
+
+        <label>Recipe Title</label>
+        <input type="text" name="title" required>
+
+        <label>Ingredients</label>
+        <textarea name="ingredients" rows="4" required></textarea>
+
+        <label>Instructions</label>
+        <textarea name="instructions" rows="6" required></textarea>
+
+        <button type="submit">Add Recipe</button>
+    </form>
+
+    <br>
+    <a href="/">← Back to Home</a>
+
+</body>
+</html>
